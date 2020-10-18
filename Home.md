@@ -4,7 +4,7 @@
 
 FracturedJson is utility that formats [JSON data](https://json.org/) in a user-readable but fairly compact way.  Arrays and objects are written on single lines if they're short enough and not too complex; otherwise their contents are presented indented, beginning on lines of their own.
 
-It is available as a .NET Core 3.1 library, and as a .NET Core 3.1 [commandline app](wiki/.NET-Commandline-App).
+It is available as a .NET Core 3.1 [library](wiki/.NET-Library), and as a .NET Core 3.1 [commandline app](wiki/.NET-Commandline-App).
 
 Here's a brief, highly contrived example of the output: 
 
