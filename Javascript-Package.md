@@ -1,0 +1,1 @@
+The Javascript version is in a different repo: [FracturedJsonJs](https://github.com/j-brooke/FracturedJsonJs).  It's available on npm [here](https://www.npmjs.com/package/fracturedjsonjs).
