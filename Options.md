@@ -271,6 +271,24 @@ Example:
 }
 ```
 
+## AlwaysExpandDepth
+
+Depth at which lists/objects are always fully expanded, regardless of other settings. -1 = none; 0 = root node only; 1 = root node and its children; etc.
+
+Example:
+`AlwaysExpandDepth=-1, MaxInlineLength=10000, MaxInlineComplexity=100, MaxCompactArrayComplexity=100`
+```
+{ "AttackPlans": [ { "TeamId": 1, "Spawns": [ {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0} ] } ], "DefensePlans": [ { "TeamId": 2, "Placements": [ { "UnitType": "Archer", "Position": [41, 7] }, { "UnitType": "Pikeman", "Position": [40, 7] }, { "UnitType": "Barricade", "Position": [39, 7] } ] } ] }
+```
+
+`AlwaysExpandDepth=0, MaxInlineLength=10000, MaxInlineComplexity=100, MaxCompactArrayComplexity=100`
+```
+{
+    "AttackPlans": [ { "TeamId": 1, "Spawns": [ {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0} ] } ],
+    "DefensePlans": [ { "TeamId": 2, "Placements": [ { "UnitType": "Archer", "Position": [41, 7] }, { "UnitType": "Pikeman", "Position": [40, 7] }, { "UnitType": "Barricade", "Position": [39, 7] } ] } ]
+}
+```
+
 ## IndentString
 
 String composed of spaces and/or tabs specifying one unit of indentation.
