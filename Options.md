@@ -231,6 +231,7 @@ Instead of spaces, a tab character is used for each indent level.
 
 Value from 0 to 100 indicating how similar collections of inline objects need to be to be formatted as a table.  A group of objects that don't have any property names in common has a similarity of zero.  A group of objects that all contain the exact same property names has a similarity of 100.  Setting this to a value >100 disables table formatting with objects as rows.
 
+Example:
 `TableObjectMinimumSimilarity=75, MaxInlineLength=140`
 ```
 {
@@ -297,3 +298,161 @@ Value from 0 to 100 indicating how similar collections of inline objects need to
 }
 ```
 
+## TableArrayMinimumSimilarity
+
+Value from 0 to 100 indicating how similar collections of inline arrays need to be to be formatted as a table.  Similarity for arrays refers to how similar they are in length; if they all have the same length their similarity is 100.  Setting this to a value >100 disables table formatting with arrays as rows.
+
+Example:
+`TableArrayMinimumSimilarity=75`
+```
+{
+    "ObjectColumnsArrayRows": {
+        "Katherine": [ "blue"      , "lightblue", "black"        ],
+        "Logan"    : [ "yellow"    , "blue"     , "black", "red" ],
+        "Erik"     : [ "red"       , "purple"                    ],
+        "Jean"     : [ "lightgreen", "yellow"   , "black"        ]
+    },
+    "ArrayColumnsArrayRows": [
+        [ 0.0, 3.5, 10.50, 6.5, 2.50, 0.6 ],
+        [ 0.0, 0.0,  1.20, 2.1, 6.70, 4.4 ],
+        [ 0.4, 1.9,  4.40, 5.4, 2.35, 2.0 ],
+        [ 7.4, 1.2,  0.01, 0.0, 2.91, 0.2 ]
+    ],
+    "DissimilarArrayRows": {
+        "primes": [2, 3, 5, 7, 11],
+        "powersOf2": [1, 2, 4, 8, 16, 32, 64, 128, 256],
+        "factorsOf12": [2, 2, 3],
+        "someZeros": [0, 0, 0, 0]
+    }
+}
+```
+
+`TableArrayMinimumSimilarity=100`
+```
+{
+    "ObjectColumnsArrayRows": {
+        "Katherine": ["blue", "lightblue", "black"],
+        "Logan": ["yellow", "blue", "black", "red"],
+        "Erik": ["red", "purple"],
+        "Jean": ["lightgreen", "yellow", "black"]
+    },
+    "ArrayColumnsArrayRows": [
+        [ 0.0, 3.5, 10.50, 6.5, 2.50, 0.6 ],
+        [ 0.0, 0.0,  1.20, 2.1, 6.70, 4.4 ],
+        [ 0.4, 1.9,  4.40, 5.4, 2.35, 2.0 ],
+        [ 7.4, 1.2,  0.01, 0.0, 2.91, 0.2 ]
+    ],
+    "DissimilarArrayRows": {
+        "primes": [2, 3, 5, 7, 11],
+        "powersOf2": [1, 2, 4, 8, 16, 32, 64, 128, 256],
+        "factorsOf12": [2, 2, 3],
+        "someZeros": [0, 0, 0, 0]
+    }
+}
+```
+
+
+`TableArrayMinimumSimilarity=0`
+```
+{
+    "ObjectColumnsArrayRows": {
+        "Katherine": [ "blue"      , "lightblue", "black"        ],
+        "Logan"    : [ "yellow"    , "blue"     , "black", "red" ],
+        "Erik"     : [ "red"       , "purple"                    ],
+        "Jean"     : [ "lightgreen", "yellow"   , "black"        ]
+    },
+    "ArrayColumnsArrayRows": [
+        [ 0.0, 3.5, 10.50, 6.5, 2.50, 0.6 ],
+        [ 0.0, 0.0,  1.20, 2.1, 6.70, 4.4 ],
+        [ 0.4, 1.9,  4.40, 5.4, 2.35, 2.0 ],
+        [ 7.4, 1.2,  0.01, 0.0, 2.91, 0.2 ]
+    ],
+    "DissimilarArrayRows": {
+        "primes"     : [ 2, 3, 5, 7, 11                   ],
+        "powersOf2"  : [ 1, 2, 4, 8, 16, 32, 64, 128, 256 ],
+        "factorsOf12": [ 2, 2, 3                          ],
+        "someZeros"  : [ 0, 0, 0, 0                       ]
+    }
+}
+```
+
+## AlignExpandedPropertyNames
+
+If true, property names of expanded objects are padded to the same size.
+
+Example:
+`AlignExpandedPropertyNames=false`
+```
+{
+    "lamp": {"x": 4, "y": 1002, "r": 75, "g": 0, "b": 130, "state": 1},
+    "address": {"city": "San Diego", "state": "CA"},
+    "font": {"r": 0, "g": 12, "b": 40, "size": 18, "style": "italic"}
+}
+```
+
+`AlignExpandedPropertyNames=true`
+```
+{
+    "lamp"   : {"x": 4, "y": 1002, "r": 75, "g": 0, "b": 130, "state": 1},
+    "address": {"city": "San Diego", "state": "CA"},
+    "font"   : {"r": 0, "g": 12, "b": 40, "size": 18, "style": "italic"}
+}
+```
+
+## DontJustifyNumbers
+
+If true, numbers won't be right-aligned with matching precision.
+
+Example:
+`DontJustifyNumbers=false`
+```
+[
+    [ 0.0, 3.5, 10.50, 6.5, 2.50, 0.6 ],
+    [ 0.0, 0.0,  1.20, 2.1, 6.70, 4.4 ],
+    [ 0.4, 1.9,  4.40, 5.4, 2.35, 2.0 ],
+    [ 7.4, 1.2,  0.01, 0.0, 2.91, 0.2 ]
+]
+```
+
+`DontJustifyNumbers=false`
+```
+[
+    [ 0  , 3.5, 10.5 , 6.5, 2.5 , 0.6 ],
+    [ 0  , 0  , 1.2  , 2.1, 6.7 , 4.4 ],
+    [ 0.4, 1.9, 4.4  , 5.4, 2.35, 2.0 ],
+    [ 7.4, 1.2, 0.01 , 0  , 2.91, 0.2 ]
+]
+```
+
+## PrefixString
+
+String attached to the beginning of every line, before regular indentation.
+
+Example:
+`PrefixString=""`
+```
+[
+    {
+        "TeamId": 2,
+        "Placements": [
+            { "UnitType": "Archer"   , "Position": [41, 7] },
+            { "UnitType": "Pikeman"  , "Position": [40, 7] },
+            { "UnitType": "Barricade", "Position": [39, 7] }
+        ]
+    }
+]
+```
+
+`PrefixString="//  "`
+```
+//  [
+//      {
+//          "TeamId": 2,
+//          "Placements": [
+//              { "UnitType": "Archer"   , "Position": [41, 7] },
+//              { "UnitType": "Pikeman"  , "Position": [40, 7] },
+//              { "UnitType": "Barricade", "Position": [39, 7] }
+//          ]
+//      }
+//  ]
+```
