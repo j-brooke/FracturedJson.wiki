@@ -1,6 +1,6 @@
 # Options
 
-The following options control how the JSON data is formatted.
+The following options control how the JSON data is formatted.  This page applies to the upcoming version 2.x release.  [Click here](https://github.com/j-brooke/FracturedJson/wiki/V1.x-Options) for the version 1.x options.
 
 ## MaxInlineLength
 
