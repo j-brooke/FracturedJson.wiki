@@ -414,7 +414,7 @@ Example:
 ]
 ```
 
-`DontJustifyNumbers=false`
+`DontJustifyNumbers=true`
 ```
 [
     [ 0  , 3.5, 10.5 , 6.5, 2.5 , 0.6 ],
