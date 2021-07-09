@@ -219,3 +219,81 @@ Example:
 }
 ```
 
+## IndentSpaces
+
+Sets the number of spaces per indent level.
+
+## UseTabToIndent
+
+Instead of spaces, a tab character is used for each indent level.
+
+## TableObjectMinimumSimilarity
+
+Value from 0 to 100 indicating how similar collections of inline objects need to be to be formatted as a table.  A group of objects that don't have any property names in common has a similarity of zero.  A group of objects that all contain the exact same property names has a similarity of 100.  Setting this to a value >100 disables table formatting with objects as rows.
+
+`TableObjectMinimumSimilarity=75, MaxInlineLength=140`
+```
+{
+    "ObjectColumnsObjectRows": {
+        "Vera" : { "street": "12 Madeup St." ,                "city": "Boston"   , "state": "MA", "zip": "02127" },
+        "Chuck": { "street": "994 Fake Place", "unit": "102", "city": "Las Vegas", "state": "NV", "zip": "89102" },
+        "Dave" : { "street": "1967 Void Rd." , "unit": "B"  , "city": "Athens"   , "state": "GA"                 }
+    },
+    "ArrayColumnsObjectRows": [
+        { "type": "turret"   , "hp": 400, "loc": {"x": 47, "y": -4} , "flags": ["stationary"]                 },
+        { "type": "assassin" , "hp":  80, "loc": {"x": 102, "y": 6} , "flags": ["stealth"]                    },
+        { "type": "berserker", "hp": 150, "loc": {"x": 0, "y": 0}                                             },
+        { "type": "pittrap"  ,            "loc": {"x": 10, "y": -14}, "flags": ["invulnerable", "stationary"] }
+    ],
+    "DissimilarObjectRows": {
+        "lamp": {"x": 4, "y": 1002, "r": 75, "g": 0, "b": 130, "state": 1},
+        "address": {"city": "San Diego", "state": "CA"},
+        "font": {"r": 0, "g": 12, "b": 40, "size": 18, "style": "italic"}
+    }
+}
+```
+
+`TableObjectMinimumSimilarity=100, MaxInlineLength=140`
+```
+{
+    "ObjectColumnsObjectRows": {
+        "Vera": {"street": "12 Madeup St.", "city": "Boston", "state": "MA", "zip": "02127"},
+        "Chuck": {"street": "994 Fake Place", "unit": "102", "city": "Las Vegas", "state": "NV", "zip": "89102"},
+        "Dave": {"street": "1967 Void Rd.", "unit": "B", "city": "Athens", "state": "GA"}
+    },
+    "ArrayColumnsObjectRows": [
+        { "hp": 400, "type": "turret", "loc": {"x": 47, "y": -4}, "flags": ["stationary"] },
+        { "type": "assassin", "hp": 80, "loc": {"x": 102, "y": 6}, "flags": ["stealth"] },
+        { "type": "berserker", "hp": 150, "loc": {"x": 0, "y": 0} },
+        { "loc": {"x": 10, "y": -14}, "type": "pittrap", "flags": ["invulnerable", "stationary"] }
+    ],
+    "DissimilarObjectRows": {
+        "lamp": {"x": 4, "y": 1002, "r": 75, "g": 0, "b": 130, "state": 1},
+        "address": {"city": "San Diego", "state": "CA"},
+        "font": {"r": 0, "g": 12, "b": 40, "size": 18, "style": "italic"}
+    }
+}
+```
+
+`TableObjectMinimumSimilarity=0, MaxInlineLength=140`
+```
+{
+    "ObjectColumnsObjectRows": {
+        "Vera" : { "street": "12 Madeup St." ,                "city": "Boston"   , "state": "MA", "zip": "02127" },
+        "Chuck": { "street": "994 Fake Place", "unit": "102", "city": "Las Vegas", "state": "NV", "zip": "89102" },
+        "Dave" : { "street": "1967 Void Rd." , "unit": "B"  , "city": "Athens"   , "state": "GA"                 }
+    },
+    "ArrayColumnsObjectRows": [
+        { "type": "turret"   , "hp": 400, "loc": {"x": 47, "y": -4} , "flags": ["stationary"]                 },
+        { "type": "assassin" , "hp":  80, "loc": {"x": 102, "y": 6} , "flags": ["stealth"]                    },
+        { "type": "berserker", "hp": 150, "loc": {"x": 0, "y": 0}                                             },
+        { "type": "pittrap"  ,            "loc": {"x": 10, "y": -14}, "flags": ["invulnerable", "stationary"] }
+    ],
+    "DissimilarObjectRows": {
+        "lamp"   : { "x": 4,                      "y": 1002, "r": 75, "g":  0, "b": 130, "state": 1                                   },
+        "address": {         "city": "San Diego",                                        "state": "CA"                                },
+        "font"   : {                                         "r":  0, "g": 12, "b":  40,                "size": 18, "style": "italic" }
+    }
+}
+```
+
