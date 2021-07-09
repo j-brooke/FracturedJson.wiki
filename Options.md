@@ -124,31 +124,23 @@ Example:
 ```
 
 ## NestedBracketPadding
-If an inlined array or object contains other (non-empty) arrays or objects, setting NestedBracketPadding to true will include spaces inside the outer brackets.
+If an inlined array or object contains other (non-empty) arrays or objects, setting NestedBracketPadding to true will include spaces inside the outer brackets.  (This doesn't apply if they are table-formatted.)
 
 Example:
 `NestedBracketPadding=true`
 ```
-{
-    "TeamId": 2,
-    "Placements": [
-        { "UnitType": "Archer", "Position": [41, 7] },
-        { "UnitType": "Pikeman", "Position": [40, 7] },
-        { "UnitType": "Barricade", "Position": [39, 7] }
-    ]
-}
+[
+    { "type": "turret", "loc": {"x": 47, "y": -4}, "flags": ["stationary"] },
+    { "type": "berserker", "hp": 150, "loc": {"x": 0, "y": 0} }
+]
 ```
 
 `NestedBracketPadding=false`
 ```
-{
-    "TeamId": 2,
-    "Placements": [
-        {"UnitType": "Archer", "Position": [41, 7]},
-        {"UnitType": "Pikeman", "Position": [40, 7]},
-        {"UnitType": "Barricade", "Position": [39, 7]}
-    ]
-}
+[
+    {"type": "turret", "loc": {"x": 47, "y": -4}, "flags": ["stationary"]},
+    {"type": "berserker", "hp": 150, "loc": {"x": 0, "y": 0}}
+]
 ```
 
 ## ColonPadding
@@ -161,8 +153,8 @@ Example:
 {
     "TeamId": 2,
     "Placements": [
-        { "UnitType": "Archer", "Position": [41, 7] },
-        { "UnitType": "Pikeman", "Position": [40, 7] },
+        { "UnitType": "Archer"   , "Position": [41, 7] },
+        { "UnitType": "Pikeman"  , "Position": [40, 7] },
         { "UnitType": "Barricade", "Position": [39, 7] }
     ]
 }
@@ -173,8 +165,8 @@ Example:
 {
     "TeamId":2,
     "Placements":[
-        { "UnitType":"Archer", "Position":[41, 7] },
-        { "UnitType":"Pikeman", "Position":[40, 7] },
+        { "UnitType":"Archer"   , "Position":[41, 7] },
+        { "UnitType":"Pikeman"  , "Position":[40, 7] },
         { "UnitType":"Barricade", "Position":[39, 7] }
     ]
 }
@@ -190,8 +182,8 @@ Example:
 {
     "TeamId": 2,
     "Placements": [
-        { "UnitType": "Archer", "Position": [41, 7] },
-        { "UnitType": "Pikeman", "Position": [40, 7] },
+        { "UnitType": "Archer"   , "Position": [41, 7] },
+        { "UnitType": "Pikeman"  , "Position": [40, 7] },
         { "UnitType": "Barricade", "Position": [39, 7] }
     ]
 }
@@ -202,66 +194,9 @@ Example:
 {
     "TeamId": 2,
     "Placements": [
-        { "UnitType": "Archer","Position": [41,7] },
-        { "UnitType": "Pikeman","Position": [40,7] },
+        { "UnitType": "Archer"   ,"Position": [41,7] },
+        { "UnitType": "Pikeman"  ,"Position": [40,7] },
         { "UnitType": "Barricade","Position": [39,7] }
-    ]
-}
-```
-
-## JustifyNumberLists
-
-If true, arrays that contain only numbers will be formatted with those numbers right-justified, padded to the length of the longest item.
-
-Example:
-`JustifyNumberLists=false`
-```
-{
-    "LongArray": [
-        2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 
-        79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 
-        163, 167, 173, 179, 181, 191, 193, 197, 199
-    ],
-    "LongArray2": [
-        [19, 2],
-        [3, 8],
-        [14, 0],
-        [9, 9],
-        [9, 9],
-        [0, 3],
-        [10, 1],
-        [9, 1],
-        [9, 2],
-        [6, 13],
-        [18, 5],
-        [4, 11],
-        [12, 2]
-    ]
-}
-```
-
-`JustifyNumberLists=true`
-```
-{
-    "LongArray": [
-          2,   3,   5,   7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,  53, 
-         59,  61,  67,  71,  73,  79,  83,  89,  97, 101, 103, 107, 109, 113, 127, 131, 
-        137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199
-    ],
-    "LongArray2": [
-        [19,  2],
-        [3, 8],
-        [14,  0],
-        [9, 9],
-        [9, 9],
-        [0, 3],
-        [10,  1],
-        [9, 1],
-        [9, 2],
-        [ 6, 13],
-        [18,  5],
-        [ 4, 11],
-        [12,  2]
     ]
 }
 ```
@@ -279,36 +214,8 @@ Example:
 `AlwaysExpandDepth=0, MaxInlineLength=10000, MaxInlineComplexity=100, MaxCompactArrayComplexity=100`
 ```
 {
-    "AttackPlans": [ { "TeamId": 1, "Spawns": [ {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0} ] } ],
-    "DefensePlans": [ { "TeamId": 2, "Placements": [ { "UnitType": "Archer", "Position": [41, 7] }, { "UnitType": "Pikeman", "Position": [40, 7] }, { "UnitType": "Barricade", "Position": [39, 7] } ] } ]
+    "AttackPlans" : [ { "TeamId": 1, "Spawns": [ {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0}, {"Time": 0.0, "UnitType": "Grunt", "SpawnPointIndex": 0} ] } ],
+    "DefensePlans": [ { "TeamId": 2, "Placements": [ { "UnitType": "Archer", "Position": [41, 7] }, { "UnitType": "Pikeman", "Position": [40, 7] }, { "UnitType": "Barricade", "Position": [39, 7] } ] }                          ]
 }
 ```
 
-## IndentString
-
-String composed of spaces and/or tabs specifying one unit of indentation.
-
-Example:
-`IndentString="\t"`
-```
-{
-	"TeamId": 2,
-	"Placements": [
-		{ "UnitType": "Archer", "Position": [41, 7] },
-		{ "UnitType": "Pikeman", "Position": [40, 7] },
-		{ "UnitType": "Barricade", "Position": [39, 7] }
-	]
-}
-```
-
-`IndentString=" "`
-```
-{
- "TeamId": 2,
- "Placements": [
-  { "UnitType": "Archer", "Position": [41, 7] },
-  { "UnitType": "Pikeman", "Position": [40, 7] },
-  { "UnitType": "Barricade", "Position": [39, 7] }
- ]
-}
-```
