@@ -229,7 +229,7 @@ Instead of spaces, a tab character is used for each indent level.
 
 ## TableObjectMinimumSimilarity
 
-Value from 0 to 100 indicating how similar collections of inline objects need to be to be formatted as a table.  A group of objects that don't have any property names in common has a similarity of zero.  A group of objects that all contain the exact same property names has a similarity of 100.  Setting this to a value >100 disables table formatting with objects as rows.
+Value from 0 to 100 indicating how similar collections of inline objects need to be to be formatted as a table.  A group of objects that don't have any property names in common has a similarity near zero.  A group of objects that all contain the exact same property names has a similarity of 100.  Setting this to a value >100 disables table formatting with objects as rows.
 
 Example:
 `TableObjectMinimumSimilarity=75, MaxInlineLength=140`
