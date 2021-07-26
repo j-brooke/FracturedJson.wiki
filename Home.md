@@ -6,7 +6,7 @@ FracturedJson is utility that formats [JSON data](https://json.org/) in a user-r
 
 You can try it out with the [browser formatter page](https://j-brooke.github.io/FracturedJson/).  It's also available as a [.NET Core 3.1 library](wiki/.NET-Library), a [Javascript package](https://github.com/j-brooke/FracturedJsonJs), and a [Visual Studio Code extension](https://github.com/j-brooke/FracturedJsonVSC).
 
-Here's a sample of output using default settings:
+Here's a sample of output using default settings.  See the [Options page](https://github.com/j-brooke/FracturedJson/wiki/Options) for examples of what you different settings do.
 
 ```json
 {
