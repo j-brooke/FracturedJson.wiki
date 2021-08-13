@@ -2,7 +2,7 @@
 
 ## About
 
-FracturedJson is utility that formats [JSON data](https://json.org/) in a user-readable but fairly compact way.  Arrays and objects are written on single lines if they're short enough and not too complex; otherwise their contents are presented indented, beginning on lines of their own.
+FracturedJson is a family of utilities that format [JSON data](https://json.org/) in a user-readable but fairly compact way.  Arrays and objects are written on single lines if they're short enough and not too complex; otherwise their contents are presented indented, beginning on lines of their own.
 
 You can try it out with the [browser formatter page](https://j-brooke.github.io/FracturedJson/).  It's also available as a [.NET Core 3.1 library](wiki/.NET-Library), a [Javascript package](https://github.com/j-brooke/FracturedJsonJs), and a [Visual Studio Code extension](https://github.com/j-brooke/FracturedJsonVSC).
 
@@ -147,3 +147,7 @@ Simple elements (strings, numbers, true, false, null) are formatted just like yo
 "Complexity" here means the degree of nesting inside.  Simple elements, and empty arrays and objects, have a complexity of zero.  Containers have a complexity of 1 more than the highest complexity of the items they contain.  So for instance, an array containing nothing but numbers, no matter how long, has a complexity of 1.  An array containing arrays of numbers has a complexity of 2.
 
 Various settings control how much complexity is allowed in each case, and how long the lines are allowed to be.
+
+## Discussions
+
+If you have any questions, comments, requests, advise, or whatever, feel free to check out the [discussions](https://github.com/j-brooke/FracturedJson/discussions) area.
