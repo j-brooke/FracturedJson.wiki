@@ -143,6 +143,27 @@ Example:
 ]
 ```
 
+## SimpleBracketPadding
+Determines whether spaces should be included inside object/array brackets when they only have primitive types as children.
+
+`SimpleBracketPadding=false`
+```
+{
+    "Subthing1": {"X": 55, "Y": 19, "Z": -4},
+    "Subthing2": { "Q": null, "W": [-2, -1, 0, 1] },
+    "Distraction": [[], null, null]
+}
+```
+
+`SimpleBracketPadding=true`
+```
+{
+    "Subthing1": { "X": 55, "Y": 19, "Z": -4 },
+    "Subthing2": { "Q": null, "W": [ -2, -1, 0, 1 ] },
+    "Distraction": [ [], null, null ]
+}
+```
+
 ## ColonPadding
 
 If true, includes a space after property colons.
