@@ -477,3 +477,27 @@ Example:
 //      }
 //  ]
 ```
+
+## StringWidthFunc
+
+Function that returns the visual width of strings measured in spaces.  This is used to line columns up when formatting objects/arrays as tables.  You can use the static methods StringWidthByCharacterCount, StringWidthWithEastAsian, or supply your own.
+
+Note that this is only helpful if your font ensures the proper relationship of character sizes.
+
+`StringWidthFunc=Formatter.StringWidthWithEastAsian`
+```
+[
+    { "field1": "foobar", "field2": "あいうえお", "field3":   1 },
+    { "field1": "foo"   , "field2": "あいうえ"  , "field3":  10 },
+    { "field1": "bara"  , "field2": "あいう"    , "field3": 100 }
+]
+```
+
+`StringWidthFunc=Formatter.StringWidthByCharacterCount`
+```
+[
+    { "field1": "foobar", "field2": "あいうえお", "field3":   1 },
+    { "field1": "foo"   , "field2": "あいうえ" , "field3":  10 },
+    { "field1": "bara"  , "field2": "あいう"  , "field3": 100 }
+]
+```
