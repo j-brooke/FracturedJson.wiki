@@ -1,0 +1,1 @@
+[masaccio](https://github.com/masaccio) created a Python port called [compact-json](https://github.com/masaccio/compact-json).
