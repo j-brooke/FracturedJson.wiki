@@ -46,7 +46,7 @@ Here's a sample of output using default settings.  See the [Options page](https:
 
 Optionally, comments can be preserved.  Comments aren't allowed by the official JSON standard, but they're ubiquitous, so it's nice to have the option.  FracturedJson tries to keep the comments together with whatever elements they seem to relate to.
 
-```
+```json
 {
     /*
      * Multi-line comments
@@ -175,7 +175,7 @@ FracturedJson uses four types of formatting: **inlined**, **compact multiline ar
 When possible, sections of the document are written inlined, as long as that doesn't make them too long or too complex (as determined by the settings).  "Complexity" refers to how deeply nested an array or object's contents are.
 
 Example:
-```
+```json
 { "UnitType": "Archer", "Position": [41, 7] }
 ```
 
@@ -183,7 +183,7 @@ Example:
 The next option, for arrays, is to write them with multiple items per line, across multiple lines.  Again, settings determine how long and how complex them may be.
 
 Example:
-```
+```json
 [
     [19,  2], [ 3,  8], [14,  0], [ 9,  9], [ 9,  9], [ 0,  3], [10,  1],
     [ 9,  1], [ 9,  2], [ 6, 13], [18,  5], [ 4, 11], [12,  2]
@@ -194,7 +194,7 @@ Example:
 If an array or object contains inlineable items of the same type, they can be formatted in a tabular format.  With enough room, all fields at any depth are lined up (and reordered if necessary).
 
 Example:
-```
+```json
 {
     "Rect" : { "position": {"x": -44, "y":  3.40        }, "color": [0, 255, 255] },
     "Point": { "position": {          "y": 22.00, "z": 3}                         },
@@ -204,7 +204,7 @@ Example:
 ```
 
 If the settings don't allow table formatting at full width, the inner-most elements will be collapsed while the outer elements remain aligned.
-```
+```json
 {
     "Rect" : { "position": {"x": -44, "y": 3.4} , "color": [0, 255, 255] },
     "Point": { "position": {"y": 22, "z": 3}                             },
@@ -217,7 +217,7 @@ If the settings don't allow table formatting at full width, the inner-most eleme
 If none of those options work for an element, it will be written across multiple lines, with child items indented and starting on its own line.
 
 Example:
-```
+```json
 [
     {
         "type": "turret",
