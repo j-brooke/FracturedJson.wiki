@@ -46,7 +46,7 @@ Here's a sample of output using default settings.  See the [Options page](https:
 
 Optionally, comments can be preserved.  Comments aren't allowed by the official JSON standard, but they're ubiquitous, so it's nice to have the option.  FracturedJson tries to keep the comments together with whatever elements they seem to relate to.
 
-```json
+```jsonc
 {
     /*
      * Multi-line comments
