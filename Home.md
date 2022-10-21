@@ -2,7 +2,9 @@
 
 ## About
 
-FracturedJson is a family of utilities that format [JSON data](https://json.org/) in a user-readable but fairly compact way.  Arrays and objects are written on single lines if they're short enough and not too complex; otherwise their contents are presented indented, beginning on lines of their own.
+FracturedJson is a family of utilities that format [JSON data](https://json.org/) in a way that's easy for humans to read, but fairly compact.  Arrays and objects are written on single lines, as long as they're neither too long nor too complex.  When several such lines are similar in structure, they're written with fields aligned like a table.  Long arrays are written with multiple items per line across multiple lines.  
+
+There are lots of settings available to control the output, but for the most part you can ignore them.  FracturedJson produces nice-looking output from any set of JSON data automatically.
 
 You can try it out with the [browser formatter page](https://j-brooke.github.io/FracturedJson/).  It's also available as a [.NET Standard 2.0 library](https://github.com/j-brooke/FracturedJson/wiki/.NET-Library), a [Javascript package](https://github.com/j-brooke/FracturedJsonJs), and a [Visual Studio Code extension](https://github.com/j-brooke/FracturedJsonVSC).  There's also a [Python port](https://github.com/masaccio/compact-json) by [masaccio](https://github.com/masaccio).  The browser formatter and .NET library use FracturedJson version 3.  The others are still on version 2, for now.
 
