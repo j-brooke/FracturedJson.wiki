@@ -6,7 +6,7 @@ FracturedJson is a family of utilities that format [JSON data](https://json.org/
 
 There are lots of settings available to control the output, but for the most part you can ignore them.  FracturedJson produces nice-looking output from any set of JSON data automatically.
 
-You can try it out with the [browser formatter page](https://j-brooke.github.io/FracturedJson/).  It's also available as a [.NET library](https://github.com/j-brooke/FracturedJson/wiki/.NET-Library), a [JavaScript/Typescript package](https://github.com/j-brooke/FracturedJsonJs), and a [Visual Studio Code extension](https://github.com/j-brooke/FracturedJsonVSC).  There's also a [Python port](https://github.com/masaccio/compact-json) by [masaccio](https://github.com/masaccio).  The browser formatter, .NET library, and JavaScript library use FracturedJson version 3.  The VSCode plugin is still on version 2, for now.
+You can try it out with the [browser formatter page](https://j-brooke.github.io/FracturedJson/).  It's also available as a [.NET library](https://github.com/j-brooke/FracturedJson/wiki/.NET-Library), a [JavaScript/Typescript package](https://github.com/j-brooke/FracturedJsonJs), and a [Visual Studio Code extension](https://github.com/j-brooke/FracturedJsonVSC).  There's also a [Python port](https://github.com/masaccio/compact-json) by [masaccio](https://github.com/masaccio).  
 
 Here's a sample of output using default settings.  See the [Options page](https://github.com/j-brooke/FracturedJson/wiki/Options) for examples of what you different settings do.
 
