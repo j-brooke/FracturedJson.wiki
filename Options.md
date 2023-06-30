@@ -369,6 +369,10 @@ If true, a space is added after a comma.
 
 If true, a space is added between a prefix/postfix comment and the element to which it is attached.
 
+## OmitTrailingWhitespace
+
+If true, the generated JSON text won't have spaces at the ends of lines.  If `OmitTrailingWhitespace` is false and `CommaPadding` is true, often lines will end in a space.  (There are a few other cases where it can happen too.)  Defaults to false in the .NET and JavaScript libraries for sake of backward compatibility.
+
 ## JsonEolStyle
 
 Determines which sort of line endings to use.
