@@ -1,4 +1,4 @@
-This page covers the settings for version 3.x.  Please see other pages for [version 2.x](https://github.com/j-brooke/FracturedJson/wiki/V2.x-Options) or [version 1.x](https://github.com/j-brooke/FracturedJson/wiki/V1.x-Options).
+This page covers the settings for version 4.x.  Please see other pages for [version 3.x](https://github.com/j-brooke/FracturedJson/wiki/V3.x-Options), [version 2.x](https://github.com/j-brooke/FracturedJson/wiki/V2.x-Options) or [version 1.x](https://github.com/j-brooke/FracturedJson/wiki/V1.x-Options).
 
 # Length and Complexity
 
@@ -377,26 +377,53 @@ If true, the generated JSON text won't have spaces at the ends of lines.  If `Om
 
 Determines which sort of line endings to use.
 
-
 # Miscellaneous
 
-## DontJustifyNumbers
+## NumberListAlignment
 
-If true, numbers in tables or compact multiline arrays won't be reformatted to the same precision and right-aligned.
+Controls how lists or table columns that contain only numbers and nulls are aligned.  The default value - `Normalize` - allows the numbers to be parsed and rewritten, all with the same number of digits after the decimal point.  (This only works if all of the numbers can be written in 15 or fewer characters without scientific notation.). The other three options, `Left`, `Right`, and `Decimal` align the values using their exact representations from the input document.
 
-Example with `DontJustifyNumbers=false, MaxInlineComplexity=1`
+Example with `NumberListAlignment=Left, MaxTotalLineLength=60`
 ```
 [
-    {"x":  4, "y": 187.6, "z": -90},
-    {"x": 60, "y":  -8.0, "z":  12}
+    {"a": 123.456 , "b": 0      , "c": 0   },
+    {"a": 234567.8, "b": 0      , "c": 0   },
+    {"a": 3       , "b": 0.00000, "c": 7e2 },
+    {"a": null    , "b": 2e-1   , "c": 80e1},
+    {"a": 5.6789  , "b": 3.5e-1 , "c": 0   }
 ]
 ```
 
-Example with `DontJustifyNumbers=true, MaxInlineComplexity=1`
+Example with `NumberListAlignment=Right, MaxTotalLineLength=60`
 ```
 [
-    {"x": 4.0, "y": 187.6, "z": -90},
-    {"x": 60 , "y": -8   , "z": 12 }
+    {"a":  123.456, "b":       0, "c":    0},
+    {"a": 234567.8, "b":       0, "c":    0},
+    {"a":        3, "b": 0.00000, "c":  7e2},
+    {"a":     null, "b":    2e-1, "c": 80e1},
+    {"a":   5.6789, "b":  3.5e-1, "c":    0}
+]
+```
+
+Example with `NumberListAlignment=Decimal, MaxTotalLineLength=60`
+```
+[
+    {"a":    123.456 , "b": 0      , "c":  0  },
+    {"a": 234567.8   , "b": 0      , "c":  0  },
+    {"a":      3     , "b": 0.00000, "c":  7e2},
+    {"a":   null     , "b": 2e-1   , "c": 80e1},
+    {"a":      5.6789, "b": 3.5e-1 , "c":  0  }
+]
+```
+
+Example with `NumberListAlignment=Normalize, MaxTotalLineLength=60`
+```
+[
+    {"a":    123.4560, "b": 0.00, "c":   0},
+    {"a": 234567.8000, "b": 0.00, "c":   0},
+    {"a":      3.0000, "b": 0.00, "c": 700},
+    {"a":   null     , "b": 0.20, "c": 800},
+    {"a":      5.6789, "b": 0.35, "c":   0}
 ]
 ```
 
