@@ -1,1 +1,1 @@
-[masaccio](https://github.com/masaccio) created a Python port called [compact-json](https://github.com/masaccio/compact-json).
+[masaccio](https://github.com/masaccio) created a Python port called [compact-json](https://github.com/masaccio/compact-json).  It was created from the version 2 logic so the projects have diverged some since then.
