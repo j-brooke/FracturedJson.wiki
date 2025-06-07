@@ -170,7 +170,6 @@ FracturedJson tries to format data like a person would.  Containers are kept to 
 
 ## How It Works
 
-
 FracturedJson uses four types of formatting: **inlined**, **compact multiline array**, **table** and **expanded**.
 
 ### Inlined
@@ -181,8 +180,10 @@ Example:
 { "UnitType": "Archer", "Position": [41, 7] }
 ```
 
+Use the setting [MaxInlineComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxinlinecomplexity) to control how much nesting is allowed on one line.
+
 ### Compact Multiline Array
-The next option, for arrays, is to write them with multiple items per line, across multiple lines.  Again, settings determine how long and how complex them may be.
+The next option, for arrays, is to write them with multiple items per line, across multiple lines.
 
 Example:
 ```json
@@ -191,6 +192,8 @@ Example:
     [ 9,  1], [ 9,  2], [ 6, 13], [18,  5], [ 4, 11], [12,  2]
 ]
 ```
+
+Use the setting [MaxCompactArrayComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxcompactarraycomplexity) to control how deeply nested items can be when arranged this way, or use `-1` to disable this feature.
 
 ### Table
 If an array or object contains inlineable items of the same type, they can be formatted in a tabular format.  With enough room, all fields at any depth are lined up (and reordered if necessary).
@@ -214,6 +217,8 @@ If the settings don't allow table formatting at full width, the inner-most eleme
     "Plane": { "position": null                 , "color": [0, 64, 64]   }
 }
 ```
+
+Use the setting [MaxTableRowComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxtablerowcomplexity) to control how how deeply nested rows can be, or use `-1` to disable this feature.  Use [TableCommaPlacement](https://github.com/j-brooke/FracturedJson/wiki/Options#tablecommaplacement) to adjust where commas are placed.
 
 ### Expanded
 If none of those options work for an element, it will be written across multiple lines, with child items indented and starting on its own line.
