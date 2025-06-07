@@ -243,6 +243,76 @@ Example with `MaxTableRowComplexity=1, MaxInlineComplexity=1`
 }
 ```
 
+## TableCommaPlacement
+
+Where to place commas in table-formatted elements.
+
+When set to `AfterPadding`, the commas come after alignment padding.  This puts all of the commas for a column in a line.  This can be useful for position-based processing like a text editor's rectangular selection mode.  It sometimes looks silly when an array or object contains only simple strings.
+
+Example with `TableCommaPlacement=AfterPadding` and `NumberListAlignment=Decimal`:
+```
+{
+    "Inventory": [
+        {"itm": "gadget"     , "qty":   7, "unit_pr":  1.99 , "mfg": "ACME"  },
+        {"itm": "gizmo"      , "qty":  19, "unit_pr": 50    , "mfg": "ACME"  },
+        {"itm": "whozit"     , "qty": 107, "unit_pr":  0.233, "mfg": "W-Dyne"},
+        {"itm": "whatzit"    , "qty":  82, "unit_pr": 46.25 , "mfg": "W-Dyne"},
+        {"itm": "thingamabob", "qty":  20, "unit_pr":  8    , "mfg": "ACME"  }
+    ],
+    "Beatles Songs": [
+        "Taxman"                                                   ,
+        "Hey Jude"                                                 ,
+        "Everybody's Got Something to Hide Except Me and My Monkey",
+        "Act Naturally"                                            ,
+        "Ticket To Ride"
+    ]
+}
+```
+
+Setting it to `BeforePadding` looks more natural in most cases.  The commas are immediately after the values to their left.  It might be a little more confusing with certain number cases.
+
+Example with `TableCommaPlacement=BeforePadding` and `NumberListAlignment=Decimal`:
+```
+{
+    "Inventory": [
+        {"itm": "gadget",      "qty":   7, "unit_pr":  1.99,  "mfg": "ACME"  },
+        {"itm": "gizmo",       "qty":  19, "unit_pr": 50,     "mfg": "ACME"  },
+        {"itm": "whozit",      "qty": 107, "unit_pr":  0.233, "mfg": "W-Dyne"},
+        {"itm": "whatzit",     "qty":  82, "unit_pr": 46.25,  "mfg": "W-Dyne"},
+        {"itm": "thingamabob", "qty":  20, "unit_pr":  8,     "mfg": "ACME"  }
+    ],
+    "Beatles Songs": [
+        "Taxman",
+        "Hey Jude",
+        "Everybody's Got Something to Hide Except Me and My Monkey",
+        "Act Naturally",
+        "Ticket To Ride"
+    ]
+}
+```
+
+Use `BeforePaddingExceptNumbers` if you want the `BeforePadding` look in all cases except number columns.  (This is only meaningful when `NumberListAlignment` is `Left` or `Decimal`.  The numbers are right-aligned with no padding in the other cases.)
+
+Example with `TableCommaPlacement=BeforePaddingExceptNumbers` and `NumberListAlignment=Decimal`:
+```
+{
+    "Inventory": [
+        {"itm": "gadget",      "qty":   7, "unit_pr":  1.99 , "mfg": "ACME"  },
+        {"itm": "gizmo",       "qty":  19, "unit_pr": 50    , "mfg": "ACME"  },
+        {"itm": "whozit",      "qty": 107, "unit_pr":  0.233, "mfg": "W-Dyne"},
+        {"itm": "whatzit",     "qty":  82, "unit_pr": 46.25 , "mfg": "W-Dyne"},
+        {"itm": "thingamabob", "qty":  20, "unit_pr":  8    , "mfg": "ACME"  }
+    ],
+    "Beatles Songs": [
+        "Taxman",
+        "Hey Jude",
+        "Everybody's Got Something to Hide Except Me and My Monkey",
+        "Act Naturally",
+        "Ticket To Ride"
+    ]
+}
+```
+
 ## MinCompactArrayRowItems
 
 Minimum number of items per line to be eligible for compact-multiline-array formatting.  (This isn't exact - some data sets could confuse the evaluation.)
