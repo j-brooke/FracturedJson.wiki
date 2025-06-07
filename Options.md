@@ -1,5 +1,23 @@
 This page covers the settings for version 4.x.  Please see other pages for [version 3.x](https://github.com/j-brooke/FracturedJson/wiki/V3.x-Options), [version 2.x](https://github.com/j-brooke/FracturedJson/wiki/V2.x-Options) or [version 1.x](https://github.com/j-brooke/FracturedJson/wiki/V1.x-Options).
 
+# Quick Reference
+
+## Most Important Settings
+
+* Use [MaxTotalLineLength](https://github.com/j-brooke/FracturedJson/wiki/Options#maxtotallinelength) to adjust horizontal space.
+* Use [MaxInlineComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxinlinecomplexity), [MaxCompactArrayComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxcompactarraycomplexity), and [MaxTableRowComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxtablerowcomplexity) to control how much stuff can be put on one line.  Set them to `-1` to disable that sort of layout.  (In particular, set `MaxTableRowComplexity=-1` to disable table formatting.)
+* Use [NumberListAlignment](https://github.com/j-brooke/FracturedJson/wiki/Options#numberlistalignment) to control how columns/lists of numbers are written.
+
+## Reordering and Rewriting
+
+There are some cases where FracturedJson is allowed to rewrite the non-whitespace parts of the document.  For most users that's harmless, but if you need to ensure that only spaces, tabs, and newlines are adjusted, there are a few settings you should know about.
+
+* When table formatting is enabled (i.e., `MaxTableRowComplexity` has any value `>=0`), object properties might be reordered to match the order of other rows.
+* When `NumberListAlignment` is `Normalize`, numbers in a row will be rewritten to all have the same number of digits after the decimal point.  In some cases, they'll be converted from scientific notation.
+* When comments are allowed with `CommentPolicy=Preserve`, comments will sometimes be moved to the other sides of commas or colons, and line-ending comments might be converted to block comments.  There's no way to disable this behavior while preserving comments.
+
+---
+
 # Length and Complexity
 
 Length and complexity are how FracturedJson decides how much to put on one line.
@@ -373,6 +391,8 @@ Forces elements close to the root to always fully expand, regardless of other se
 ]
 ```
 
+---
+
 # Padding and Indenting
 
 ## IndentSpaces
@@ -446,6 +466,8 @@ If true, the generated JSON text won't have spaces at the ends of lines.  If `Om
 ## JsonEolStyle
 
 Determines which sort of line endings to use.
+
+---
 
 # Miscellaneous
 
