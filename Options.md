@@ -1,4 +1,4 @@
-This page covers the settings for version 4.x.  Please see other pages for [version 3.x](https://github.com/j-brooke/FracturedJson/wiki/V3.x-Options), [version 2.x](https://github.com/j-brooke/FracturedJson/wiki/V2.x-Options) or [version 1.x](https://github.com/j-brooke/FracturedJson/wiki/V1.x-Options).
+This page covers the settings for version 5.x.  Please see other pages for [version 4.x](https://github.com/j-brooke/FracturedJson/wiki/V4.x-Options), [version 3.x](https://github.com/j-brooke/FracturedJson/wiki/V3.x-Options), [version 2.x](https://github.com/j-brooke/FracturedJson/wiki/V2.x-Options) or [version 1.x](https://github.com/j-brooke/FracturedJson/wiki/V1.x-Options).
 
 # Quick Reference
 
@@ -8,13 +8,13 @@ This page covers the settings for version 4.x.  Please see other pages for [vers
 * Use [MaxInlineComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxinlinecomplexity), [MaxCompactArrayComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxcompactarraycomplexity), and [MaxTableRowComplexity](https://github.com/j-brooke/FracturedJson/wiki/Options#maxtablerowcomplexity) to control how much stuff can be put on one line.  Set them to `-1` to disable that sort of layout.  (In particular, set `MaxTableRowComplexity=-1` to disable table formatting.)
 * Use [NumberListAlignment](https://github.com/j-brooke/FracturedJson/wiki/Options#numberlistalignment) to control how columns/lists of numbers are written.
 
-## Reordering and Rewriting
+## Note about Reordering and Rewriting
 
-There are some cases where FracturedJson is allowed to rewrite the non-whitespace parts of the document.  For most users that's harmless, but if you need to ensure that only spaces, tabs, and newlines are adjusted, there are a few settings you should know about.
+Most of what FracturedJson does involves just spaces, tabs, and newlines.  However, there are some cases where it is allowed to rewrite the non-whitespace parts of the document.  For most users that's harmless, but if your application is picky, there are a few things to keep in mind:
 
-* When table formatting is enabled (i.e., `MaxTableRowComplexity` has any value `>=0`), object properties might be reordered to match the order of other rows.
+* When table formatting is enabled (i.e., `MaxTableRowComplexity` has any value `>= 0`), object properties might be reordered to match the order of other rows.
 * When `NumberListAlignment` is `Normalize`, numbers in a row will be rewritten to all have the same number of digits after the decimal point.  In some cases, they'll be converted from scientific notation.
-* When comments are allowed with `CommentPolicy=Preserve`, comments will sometimes be moved to the other sides of commas or colons, and line-ending comments might be converted to block comments.  There's no way to disable this behavior while preserving comments.
+* When comments are allowed with `CommentPolicy=Preserve`, comments will sometimes be moved to the other sides of commas or colons.  There's no way to disable this behavior while preserving comments.
 
 ---
 
@@ -29,15 +29,15 @@ Maximum length of a line, including indentation and everything, for purposes of 
 Example with `MaxTotalLineLength=80`
 ```
 {
-    "LongArray": [
+    "LongArray"    : [
           2,   3,   5,   7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,
          47,  53,  59,  61,  67,  71,  73,  79,  83,  89,  97, 101, 103, 107,
         109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181,
         191, 193, 197, 199
     ],
     "ComplexObject": {
-        "Subthing1": {"X": 55, "Y": 19, "Z": -4},
-        "Subthing2": { "Q": null, "W": [-2, -1, 0, 1] },
+        "Subthing1"  : {"X": 55, "Y": 19, "Z": -4},
+        "Subthing2"  : { "Q": null, "W": [-2, -1, 0, 1] },
         "Distraction": [[], null, null]
     }
 }
@@ -46,7 +46,7 @@ Example with `MaxTotalLineLength=80`
 Example with `MaxTotalLineLength=50`
 ```
 {
-    "LongArray": [
+    "LongArray"    : [
           2,   3,   5,   7,  11,  13,  17,  19,
          23,  29,  31,  37,  41,  43,  47,  53,
          59,  61,  67,  71,  73,  79,  83,  89,
@@ -55,9 +55,13 @@ Example with `MaxTotalLineLength=50`
         179, 181, 191, 193, 197, 199
     ],
     "ComplexObject": {
-        "Subthing1": {"X": 55, "Y": 19, "Z": -4},
-        "Subthing2": {
-            "Q": null          ,
+        "Subthing1"  : {
+            "X": 55,
+            "Y": 19,
+            "Z": -4
+        },
+        "Subthing2"  : {
+            "Q": null,
             "W": [-2, -1, 0, 1]
         },
         "Distraction": [[], null, null]
@@ -97,60 +101,6 @@ Example with `MaxTotalLineLength=50`
 }
 ```
 
-## MaxInlineLength
-
-Like `MaxTotalLineLength`, this is used to limit how much gets put onto one line.  But this one doesn't count indentation.  You might use this instead of `MaxTotalLineLength` if you want to be sure that similar structures at different depths are formatted the same.
-
-Example with `MaxTotalLineLength=50, MaxInlineLength=80`
-```
-{
-    "LongArray": [
-          2,   3,   5,   7,  11,  13,  17,  19,
-         23,  29,  31,  37,  41,  43,  47,  53,
-         59,  61,  67,  71,  73,  79,  83,  89,
-         97, 101, 103, 107, 109, 113, 127, 131
-    ],
-    "Wrapper1": {
-        "Wrapper2": {
-            "Wrapper 3": {
-                "LongArray": [
-                      2,   3,   5,   7,  11,  13,
-                     17,  19,  23,  29,  31,  37,
-                     41,  43,  47,  53,  59,  61,
-                     67,  71,  73,  79,  83,  89,
-                     97, 101, 103, 107, 109, 113,
-                    127, 131
-                ]
-            }
-        }
-    }
-}
-```
-
-Example with `MaxTotalLineLength=80, MaxInlineLength=50`
-```
-{
-    "LongArray": [
-          2,   3,   5,   7,  11,  13,  17,  19,  23,  29,
-         31,  37,  41,  43,  47,  53,  59,  61,  67,  71,
-         73,  79,  83,  89,  97, 101, 103, 107, 109, 113,
-        127, 131
-    ],
-    "Wrapper1": {
-        "Wrapper2": {
-            "Wrapper 3": {
-                "LongArray": [
-                      2,   3,   5,   7,  11,  13,  17,  19,  23,  29,
-                     31,  37,  41,  43,  47,  53,  59,  61,  67,  71,
-                     73,  79,  83,  89,  97, 101, 103, 107, 109, 113,
-                    127, 131
-                ]
-            }
-        }
-    }
-}
-```
-
 ## MaxInlineComplexity
 
 The maximum nesting level that can be displayed on a single line. A primitive type or an empty array or object has a complexity of 0. An object or array has a complexity of 1 greater than its most complex child.
@@ -159,8 +109,8 @@ Example with `MaxInlineComplexity=2`
 ```
 {
     "ComplexObject": {
-        "Subthing1": {"X": 55, "Y": 19, "Z": -4},
-        "Subthing2": { "Q": null, "W": [-2, -1, 0, 1] },
+        "Subthing1"  : {"X": 55, "Y": 19, "Z": -4},
+        "Subthing2"  : { "Q": null, "W": [-2, -1, 0, 1] },
         "Distraction": [[], null, null]
     }
 }
@@ -170,9 +120,9 @@ Example with `MaxInlineComplexity=1`
 ```
 {
     "ComplexObject": {
-        "Subthing1": {"X": 55, "Y": 19, "Z": -4},
-        "Subthing2": {
-            "Q": null          ,
+        "Subthing1"  : {"X": 55, "Y": 19, "Z": -4},
+        "Subthing2"  : {
+            "Q": null,
             "W": [-2, -1, 0, 1]
         },
         "Distraction": [[], null, null]
@@ -187,7 +137,7 @@ Maximum nesting level that can be arranged spanning multiple lines, with multipl
 Example with `MaxCompactArrayComplexity=1`
 ```
 {
-    "LongArray": [
+    "LongArray" : [
           2,   3,   5,   7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,  53,  59,  61,
          67,  71,  73,  79,  83,  89,  97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
         157, 163, 167, 173, 179, 181, 191, 193, 197, 199
@@ -213,7 +163,7 @@ Example with `MaxCompactArrayComplexity=1`
 Example with `MaxCompactArrayComplexity=2`
 ```
 {
-    "LongArray": [
+    "LongArray" : [
           2,   3,   5,   7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,  53,  59,  61,
          67,  71,  73,  79,  83,  89,  97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
         157, 163, 167, 173, 179, 181, 191, 193, 197, 199
@@ -227,37 +177,37 @@ Example with `MaxCompactArrayComplexity=2`
 
 ## MaxTableRowComplexity
 
-Maximum nesting level allowed as a row of a table-formatted array/object.
+Maximum nesting level allowed in a row of a table-formatted array/object.
 
 Example with `MaxTableRowComplexity=2, MaxInlineComplexity=2`
 ```
 {
     "Rect" : { "position": {"x": -44, "y":  3.4        }, "color": [0, 255, 255] },
     "Point": { "position": {          "y": 22.0, "z": 3}                         },
-    "Oval" : { "position": null                         , "color": "#7f3e96"     }
+    "Oval" : { "position": null,                          "color": "#7f3e96"     }
 }
 ```
 
 Example with `MaxTableRowComplexity=1, MaxInlineComplexity=2`
 ```
 {
-    "Rect": { "position": {"x": -44, "y": 3.4}, "color": [0, 255, 255] },
-    "Point": { "position": {"y": 22, "z": 3} },
-    "Oval": {"position": null, "color": "#7f3e96"}
+    "Rect" : { "position": {"x": -44, "y": 3.4}, "color": [0, 255, 255] },
+    "Point": { "position": {"y": 22.0, "z": 3} },
+    "Oval" : {"position": null, "color": "#7f3e96"}
 }
 ```
 
 Example with `MaxTableRowComplexity=1, MaxInlineComplexity=1`
 ```
 {
-    "Rect": {
+    "Rect" : {
         "position": {"x": -44, "y": 3.4},
-        "color": [0, 255, 255]
+        "color"   : [0, 255, 255]
     },
     "Point": {
-        "position": {"y": 22, "z": 3}
+        "position": {"y": 22.0, "z": 3}
     },
-    "Oval": {"position": null, "color": "#7f3e96"}
+    "Oval" : {"position": null, "color": "#7f3e96"}
 }
 ```
 
@@ -270,7 +220,7 @@ When set to `AfterPadding`, the commas come after alignment padding.  This puts 
 Example with `TableCommaPlacement=AfterPadding` and `NumberListAlignment=Decimal`:
 ```
 {
-    "Inventory": [
+    "Inventory"    : [
         {"itm": "gadget"     , "qty":   7, "unit_pr":  1.99 , "mfg": "ACME"  },
         {"itm": "gizmo"      , "qty":  19, "unit_pr": 50    , "mfg": "ACME"  },
         {"itm": "whozit"     , "qty": 107, "unit_pr":  0.233, "mfg": "W-Dyne"},
@@ -292,7 +242,7 @@ Setting it to `BeforePadding` looks more natural in most cases.  The commas are 
 Example with `TableCommaPlacement=BeforePadding` and `NumberListAlignment=Decimal`:
 ```
 {
-    "Inventory": [
+    "Inventory"    : [
         {"itm": "gadget",      "qty":   7, "unit_pr":  1.99,  "mfg": "ACME"  },
         {"itm": "gizmo",       "qty":  19, "unit_pr": 50,     "mfg": "ACME"  },
         {"itm": "whozit",      "qty": 107, "unit_pr":  0.233, "mfg": "W-Dyne"},
@@ -309,12 +259,12 @@ Example with `TableCommaPlacement=BeforePadding` and `NumberListAlignment=Decima
 }
 ```
 
-Use `BeforePaddingExceptNumbers` if you want the `BeforePadding` look in all cases except number columns.  (This is only meaningful when `NumberListAlignment` is `Left` or `Decimal`.  The numbers are right-aligned with no padding in the other cases.)
+Use `BeforePaddingExceptNumbers` if you want the `BeforePadding` look in all cases except number columns.  (This is only meaningful when `NumberListAlignment` is `Left` or `Decimal`.  The numbers are right-aligned with no space before the commas in the other cases.)
 
 Example with `TableCommaPlacement=BeforePaddingExceptNumbers` and `NumberListAlignment=Decimal`:
 ```
 {
-    "Inventory": [
+    "Inventory"    : [
         {"itm": "gadget",      "qty":   7, "unit_pr":  1.99 , "mfg": "ACME"  },
         {"itm": "gizmo",       "qty":  19, "unit_pr": 50    , "mfg": "ACME"  },
         {"itm": "whozit",      "qty": 107, "unit_pr":  0.233, "mfg": "W-Dyne"},
@@ -340,9 +290,9 @@ Example with `MinCompactArrayRowItems=3, MaxTotalLineLength=100`
 {
     "Books": [
         "Harry Potter and the Philosopher's Stone",
-        "The Fellowship of the Ring"              ,
-        "A Night in the Lonesome October"         ,
-        "Neuromancer"                             ,
+        "The Fellowship of the Ring",
+        "A Night in the Lonesome October",
+        "Neuromancer",
         "The Hitchhiker's Guide to the Galaxy"
     ]
 }
@@ -352,8 +302,8 @@ Example with `MinCompactArrayRowItems=2, MaxTotalLineLength=100`
 ```
 {
     "Books": [
-        "Harry Potter and the Philosopher's Stone", "The Fellowship of the Ring"              ,
-        "A Night in the Lonesome October"         , "Neuromancer"                             ,
+        "Harry Potter and the Philosopher's Stone", "The Fellowship of the Ring",
+        "A Night in the Lonesome October",          "Neuromancer",
         "The Hitchhiker's Guide to the Galaxy"
     ]
 }
@@ -371,8 +321,8 @@ Forces elements close to the root to always fully expand, regardless of other se
 `AlwaysExpandDepth=0, MaxInlineComplexity=3`
 ```
 [
-    [1, 2, 3],
-    [ [4, 5], [6, 7] ]
+    [ 1,      2,      3 ],
+    [ [4, 5], [6, 7]    ]
 ]
 ```
 
@@ -397,11 +347,13 @@ Forces elements close to the root to always fully expand, regardless of other se
 
 ## IndentSpaces
 
-Indents by this number of spaces for each level of depth.  (Ignored if `UseTabToIndent=true`.)
+Indents by this number of spaces for each level of depth.  If `UseTabToIndent=true`, tab characters
+will be used instead of spaces, but the `IndentSpaces` value will still be used to calculate line
+lengths.
 
 ## UseTabToIndent
 
-If true, a single tab character is used to indent, instead of spaces.
+If true, a single tab character is used per indentation level, instead of spaces.
 
 ## SimpleBracketPadding
 
@@ -410,8 +362,8 @@ If true, a space is added between an array/object's brackets and its contents, *
 Example with `SimpleBracketPadding=false`
 ```
 {
-    "Subthing1": {"X": 55, "Y": 19, "Z": -4},
-    "Subthing2": { "Q": null, "W": [-2, -1, 0, 1] },
+    "Subthing1"  : {"X": 55, "Y": 19, "Z": -4},
+    "Subthing2"  : { "Q": null, "W": [-2, -1, 0, 1] },
     "Distraction": [[], null, null]
 }
 ```
@@ -419,8 +371,8 @@ Example with `SimpleBracketPadding=false`
 Example with `SimpleBracketPadding=true`
 ```
 {
-    "Subthing1": { "X": 55, "Y": 19, "Z": -4 },
-    "Subthing2": { "Q": null, "W": [ -2, -1, 0, 1 ] },
+    "Subthing1"  : { "X": 55, "Y": 19, "Z": -4 },
+    "Subthing2"  : { "Q": null, "W": [ -2, -1, 0, 1 ] },
     "Distraction": [ [], null, null ]
 }
 ```
@@ -432,8 +384,8 @@ If true, a space is added between an array/object's brackets and its contents, *
 Example with `NestedBracketPadding=true`
 ```
 {
-    "Subthing1": {"X": 55, "Y": 19, "Z": -4},
-    "Subthing2": { "Q": null, "W": [-2, -1, 0, 1] },
+    "Subthing1"  : {"X": 55, "Y": 19, "Z": -4},
+    "Subthing2"  : { "Q": null, "W": [-2, -1, 0, 1] },
     "Distraction": [[], null, null]
 }
 ```
@@ -441,8 +393,8 @@ Example with `NestedBracketPadding=true`
 Example with `NestedBracketPadding=false`
 ```
 {
-    "Subthing1": {"X": 55, "Y": 19, "Z": -4},
-    "Subthing2": {"Q": null, "W": [-2, -1, 0, 1]},
+    "Subthing1"  : {"X": 55, "Y": 19, "Z": -4},
+    "Subthing2"  : {"Q": null, "W": [-2, -1, 0, 1]},
     "Distraction": [[], null, null]
 }
 ```
@@ -459,10 +411,6 @@ If true, a space is added after a comma.
 
 If true, a space is added between a prefix/postfix comment and the element to which it is attached.
 
-## OmitTrailingWhitespace
-
-If true, the generated JSON text won't have spaces at the ends of lines.  If `OmitTrailingWhitespace` is false and `CommaPadding` is true, often lines will end in a space.  (There are a few other cases where it can happen too.)  Defaults to false in the .NET and JavaScript libraries for sake of backward compatibility.
-
 ## JsonEolStyle
 
 Determines which sort of line endings to use.
@@ -473,7 +421,15 @@ Determines which sort of line endings to use.
 
 ## NumberListAlignment
 
-Controls how lists or table columns that contain only numbers and nulls are aligned.  The default value - `Normalize` - allows the numbers to be parsed and rewritten, all with the same number of digits after the decimal point.  (This only works if all of the numbers can be written in 15 or fewer characters without scientific notation.). The other three options, `Left`, `Right`, and `Decimal` align the values using their exact representations from the input document.
+Controls how lists or table columns that contain only numbers and nulls are aligned.  In all cases other than `Normalize`, numbers in the output are exactly the same as in the input document.  In all
+cases, values too big to fit into a 64-bit float or integer are preserved without issue.
+
+`Left` and `Right` work like you'd expect, but can be hard to read if the numbers of digits after the decimal point vary.
+
+`Normalize` rewrites numbers to all have the same precision (number of digits after the decimal
+point).  In many cases this looks better, but since it changes the actual content of the document - not just whitespace - it can cause problems for some applications.  For example, `3` and `3.0`are mathematically equivalent, but they might be deserialized as different types.  `Normalize` won't be used of a list contains numbers with lots of digits.
+
+`Decimal` (the default) aligns the decimal places of numbers, but it doesn't add digits or otherwise rewrite numbers.
 
 Example with `NumberListAlignment=Left, MaxTotalLineLength=60`
 ```
@@ -525,7 +481,7 @@ Determines how comments should be handled.  The JSON standard doesn't allow comm
 
 * **TreatAsError** - Comments found in the input will cause exceptions.
 * **Remove** - Comments in the input won't cause exceptions, but they won't be included in the output.
-* **Preserve** - Comments in the input will be included in the output.
+* **Preserve** - Comments in the input will be included in the output.  When comments are on the same lines as values in the input, FracturedJson will try to keep the comments together with their associated values.
 
 ## PreserveBlankLines
 
