@@ -1,1 +1,3 @@
-[masaccio](https://github.com/masaccio) created a Python port called [compact-json](https://github.com/masaccio/compact-json).  It was created from the version 2 logic so the projects have diverged some since then.
+Work is underway on a Python wrapper around the .NET FracturedJson library: [fractured-json-python](https://github.com/masaccio/fractured-json-python).  Thanks to [masaccio](https://github.com/masaccio) for that!  We expect this will be kept in sync with the .NET version.
+
+An older mature project, [compact-json](https://github.com/masaccio/compact-json) (also by [masaccio](https://github.com/masaccio)), is a pure Python implementation based on FracturedJson version 2.
