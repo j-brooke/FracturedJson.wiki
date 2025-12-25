@@ -309,6 +309,78 @@ Example with `MinCompactArrayRowItems=2, MaxTotalLineLength=100`
 }
 ```
 
+## MaxPropNamePadding
+
+Expanded object property values will be lined up as long as the size difference in labels is this value or less.  Generally, lining up the property values looks good as long as the labels are roughly the same size, but not if they vary a lot.  This only applies to expanded objects; table properties are lined up no matter what.
+
+Example with `MaxPropNamePadding=7, MaxTotalLineLength=80`
+```
+{
+    "ModuleId"   : "armor",
+    "Name"       : "",
+    "Locations"  : [
+        [11,  2], [11,  3], [11,  4], [11,  5], [11,  6], [11,  7], [11,  8],
+        [11,  9], [11, 10], [11, 11], [11, 12], [11, 13]
+    ],
+    "Orientation": "Fore",
+    "Seed"       : 272691529
+}
+```
+
+Example with `MaxPropNamePadding=7, MaxTotalLineLength=80`
+```
+{
+    "ModuleId": "armor",
+    "Name": "",
+    "Locations": [
+        [11,  2], [11,  3], [11,  4], [11,  5], [11,  6], [11,  7], [11,  8],
+        [11,  9], [11, 10], [11, 11], [11, 12], [11, 13]
+    ],
+    "Orientation": "Fore",
+    "Seed": 272691529
+}
+```
+
+Example with `MaxPropNamePadding=16, MaxTotalLineLength=80`
+```
+{
+    "num"              : 14,
+    "string"           : "testing property alignment",
+    "arrayWithLongName": [null, null, null]
+}
+```
+
+Example with `MaxPropNamePadding=13, MaxTotalLineLength=80`
+```
+{
+    "num": 14,
+    "string": "testing property alignment",
+    "arrayWithLongName": [null, null, null]
+}
+```
+
+## ColonBeforePropNamePadding
+
+Set to `true` if you want colons to the left of the spaces uses to line up expanded properties.  `false` puts them after the padding, in a row of their own.
+
+Example with `ColonBeforePropNamePadding=true, MaxTotalLineLength=80`
+```
+{
+    "num":               14,
+    "string":            "testing property alignment",
+    "arrayWithLongName": [null, null, null]
+}
+```
+
+Example with `ColonBeforePropNamePadding=false, MaxTotalLineLength=80`
+```
+{
+    "num"              : 14,
+    "string"           : "testing property alignment",
+    "arrayWithLongName": [null, null, null]
+}
+```
+
 ## AlwaysExpandDepth
 
 Forces elements close to the root to always fully expand, regardless of other settings.
