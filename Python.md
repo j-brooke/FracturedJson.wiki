@@ -1,3 +1,3 @@
-Work is underway on a Python wrapper around the .NET FracturedJson library: [fractured-json-python](https://github.com/masaccio/fractured-json-python).  Thanks to [masaccio](https://github.com/masaccio) for that!  We expect this will be kept in sync with the .NET version.
+FracturedJson is available in Python as a Python.NET wrapper around the C# version.  [PyPi](https://pypi.org/project/fractured-json/) [Repository](https://github.com/masaccio/fractured-json-python).  Thanks to [masaccio](https://github.com/masaccio) for creating that.
 
-An older mature project, [compact-json](https://github.com/masaccio/compact-json) (also by [masaccio](https://github.com/masaccio)), is a pure Python implementation based on FracturedJson version 2.
+An older, pure-python port based on FracturedJson version 2 exists: [compact-json](https://github.com/masaccio/compact-json) .  It is no longer being developed.
