@@ -101,6 +101,10 @@ Example with `MaxTotalLineLength=50`
 }
 ```
 
+The following animation demonstrates how certain types of data are handled with different line lengths.
+
+![Changing line length animation](https://raw.githubusercontent.com/j-brooke/FracturedJson/refs/heads/main/src-assets/fj-linelength-anim.gif)
+
 ## MaxInlineComplexity
 
 The maximum nesting level that can be displayed on a single line. A primitive type or an empty array or object has a complexity of 0. An object or array has a complexity of 1 greater than its most complex child.
