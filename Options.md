@@ -331,7 +331,7 @@ Example with `MaxPropNamePadding=7, MaxTotalLineLength=80`
 }
 ```
 
-Example with `MaxPropNamePadding=7, MaxTotalLineLength=80`
+Example with `MaxPropNamePadding=6, MaxTotalLineLength=80`
 ```
 {
     "ModuleId": "armor",
