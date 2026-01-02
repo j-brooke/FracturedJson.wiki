@@ -45,6 +45,16 @@ Most of what FracturedJson does involves just spaces, tabs, and newlines.  Howev
 
 ---
 
+# Contents - Categorical
+
+**Length and Complexity** - [MaxTotalLineLength](#MaxTotalLineLength) - [MaxInlineComplexity](#MaxInlineComplexity) - [MaxCompactArrayComplexity](#MaxCompactArrayComplexity) - [MaxTableRowComplexity](#MaxTableRowComplexity) - [TableCommaPlacement](#TableCommaPlacement) - [MinCompactArrayRowItems](#MinCompactArrayRowItems) - [MaxPropNamePadding](#MaxPropNamePadding) - [ColonBeforePropNamePadding](#ColonBeforePropNamePadding) - [AlwaysExpandDepth](#AlwaysExpandDepth)
+
+**Padding and Indenting** - [IndentSpaces](#IndentSpaces) - [UseTabToIndent](#UseTabToIndent) - [SimpleBracketPadding](#SimpleBracketPadding) - [NestedBracketPadding](#NestedBracketPadding) - [ColonPadding](#ColonPadding) - [CommaPadding](#CommaPadding) - [CommentPadding](#CommentPadding) - [JsonEolStyle](#JsonEolStyle)
+
+**Miscellaneous** - [NumberListAlignment](#NumberListAlignment) - [CommentPolicy](#CommentPolicy) - [PreserveBlankLines](#PreserveBlankLines) - [AllowTrailingCommas](#AllowTrailingCommas) - [PrefixString](#PrefixString)
+
+---
+
 # Length and Complexity
 
 Length and complexity are how FracturedJson decides how much to put on one line.
