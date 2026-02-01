@@ -1,4 +1,6 @@
-**fracjson** is a command line tool for formatting JSON data so that it's fairly compact but highly readable.  It uses the [FracturedJson](https://github.com/j-brooke/FracturedJson) .NET library.  It's available as a **dotnet global tool** for people who use the .NET ecosystem, and as a **standalone executable** for major platforms for people who don't want to install .NET.
+**fracjson** is a command line tool for formatting JSON data so that it's fairly compact but highly readable.  It uses the [FracturedJson](https://github.com/j-brooke/FracturedJson) .NET library.  It's available as a **dotnet global tool** for people who use the .NET ecosystem, and as a **standalone executable** for major platforms for people who don't want to install .NET.  
+
+Several of the implementations in other languages also provide CLI tools.  See [Available Versions and Ports](https://github.com/j-brooke/FracturedJson/wiki/Available-Versions-and-Ports) to find one that suits your needs.
 
 ## Installing
 
