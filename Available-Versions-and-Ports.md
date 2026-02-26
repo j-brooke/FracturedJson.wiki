@@ -18,4 +18,5 @@ A variety of community implementations are also available.  (If you'd like to ad
 |Platform|Package|Source
 |-------|-------|------
 |Python|[PyPi](https://pypi.org/project/fractured-json/)|[GitHub](https://github.com/masaccio/fractured-json-python)
+|Python|[PyPi](https://pypi.org/project/pyfracturedjson/)|[GitHub](https://github.com/g-b-f/pyFracturedJSON)
 |Rust|[Crates](https://crates.io/crates/fracturedjson)|[GitHub](https://github.com/fcoury/fracturedjson-rs)
